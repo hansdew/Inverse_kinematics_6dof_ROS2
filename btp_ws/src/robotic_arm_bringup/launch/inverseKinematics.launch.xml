@@ -1,0 +1,23 @@
+<launch>
+    <!-- <let name="use_sim_time" value="true" /> -->
+    <let name="path" value="$(find-pkg-share robotic_arm_description)"/>
+    <node pkg="robot_state_publisher" exec="robot_state_publisher">
+        <param name="robot_description"
+                value="$(command 'xacro $(var path)/urdf/robotic_arm.urdf.xacro')"/>
+    </node>
+    <!-- <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui"/> -->
+     <!-- <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py" /> -->
+    
+    <node pkg="rviz2" exec="rviz2" output="screen" />
+
+
+    <!-- <node pkg="gazebo_ros" exec="spawn_entity.py"
+          args="-topic robot_description -entity robotic_arm" /> -->
+
+    <node pkg="kinematics" exec="dh_parameters"/>
+    <node pkg="kinematics" exec="inverse_kinematics"/>
+    <node pkg="kinematics" exec="manual_inverse_kinematics_control"/>
+   
+</launch>
+   
+

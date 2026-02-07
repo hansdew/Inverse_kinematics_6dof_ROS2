@@ -1,0 +1,25 @@
+controller_manager:
+  ros_parameters: 
+    update_rate: 1000
+  
+  arm_controllers:
+    type: joint_trajectory_controller/JointTrajectoryController
+
+  joint_state_broadcaster:
+    type: joint_state_broadcaster/JointStateBroadcaster
+
+  arm_controller:
+    ros__parameters:
+    command_interfaces:
+      -position
+    state_interfaces:
+      -position
+      -velocity
+    joints:
+      -base_link1_joint
+      -link1_link2
+      -link2_link3
+      -link3_link4
+      -link4_link5
+      -link5_link6
+  
